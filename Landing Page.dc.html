@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #FAF6EC; }
+  *, *::before, *::after { box-sizing: border-box; }
+  ::selection { background: rgba(200,136,30,0.25); }
+
+  @keyframes meshDriftA {
+    0%   { transform: translate(-50%, -50%) translate(0, 0)        scale(1);    opacity: 0.62; }
+    25%  { transform: translate(-50%, -50%) translate(2.4%, -2%)   scale(1.07); opacity: 0.78; }
+    50%  { transform: translate(-50%, -50%) translate(0.5%, -3.2%) scale(1.11); opacity: 0.70; }
+    75%  { transform: translate(-50%, -50%) translate(-2%, -1.2%)  scale(1.06); opacity: 0.78; }
+    100% { transform: translate(-50%, -50%) translate(0, 0)        scale(1);    opacity: 0.62; }
+  }
+  @keyframes meshDriftB {
+    0%   { transform: translate(-50%, -50%) translate(0, 0)        scale(1.04); opacity: 0.55; }
+    25%  { transform: translate(-50%, -50%) translate(-2.2%, 1.6%) scale(1);    opacity: 0.68; }
+    50%  { transform: translate(-50%, -50%) translate(-0.8%, 3%)   scale(0.97); opacity: 0.60; }
+    75%  { transform: translate(-50%, -50%) translate(2%, 1.4%)    scale(1.01); opacity: 0.68; }
+    100% { transform: translate(-50%, -50%) translate(0, 0)        scale(1.04); opacity: 0.55; }
+  }
+  @keyframes meshDriftC {
+    0%   { transform: translate(-50%, -50%) translate(0, 0)        scale(1.02); opacity: 0.40; }
+    25%  { transform: translate(-50%, -50%) translate(1.6%, 1.8%)  scale(1.06); opacity: 0.50; }
+    50%  { transform: translate(-50%, -50%) translate(2.4%, 0.4%)  scale(1.09); opacity: 0.46; }
+    75%  { transform: translate(-50%, -50%) translate(1%, -1.6%)   scale(1.05); opacity: 0.50; }
+    100% { transform: translate(-50%, -50%) translate(0, 0)        scale(1.02); opacity: 0.40; }
+  }
+  @keyframes meshDriftD {
+    0%   { transform: translate(-50%, -50%) translate(0, 0)        scale(1);    opacity: 0.30; }
+    50%  { transform: translate(-50%, -50%) translate(-1.8%, -1%)  scale(1.08); opacity: 0.42; }
+    100% { transform: translate(-50%, -50%) translate(0, 0)        scale(1);    opacity: 0.30; }
+  }
+  .lr-cta { transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .lr-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(181,120,15,0.32); }
+  .lr-link { transition: gap .2s ease, color .2s ease; }
+  .lr-link:hover { gap: 12px; }
+  .lr-card { transition: transform .25s ease, box-shadow .25s ease; }
+  .lr-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgba(30,42,58,0.14); }
+  .lr-price:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(30,42,58,0.16); }
+  .lr-popular { transform: scale(1.05); }
+  .lr-popular:hover { transform: scale(1.05) translateY(-6px); box-shadow: 0 34px 64px rgba(30,42,58,0.28); }
+  .lr-foot-link { transition: color .15s ease; }
+  .lr-foot-link:hover { color: #C8881E; }
+
+  @media (max-width: 480px) {
+    .lr-grid { grid-template-columns: 1fr !important; }
+    .lr-hero-actions { flex-direction: column; align-items: stretch; width: 100%; }
+    .lr-hero-actions > a { width: 100%; justify-content: center; }
+  }
+</style>
+</helmet>
+
+<div style="font-family: 'Public Sans', sans-serif; color: #1E2A3A; background: #FAF6EC; overflow-x: hidden;">
+
+  <!-- ===================== SECTION 1 — HERO ===================== -->
+  <section data-screen-label="Hero" style="position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 96px 24px; overflow: hidden;">
+
+    <!-- animated gradient mesh -->
+    <div style="position: absolute; inset: 0; overflow: hidden; background: radial-gradient(120% 120% at 50% 35%, #FCF9F1 0%, #F7F1E2 55%, #F2E9D4 100%);">
+      <div style="position: absolute; top: 32%; left: 30%; width: 95vmax; height: 95vmax; border-radius: 50%; filter: blur(70px); mix-blend-mode: multiply; background: radial-gradient(circle at center, rgba(244,168,44,0.85) 0%, rgba(244,168,44,0.35) 38%, rgba(244,168,44,0) 68%); animation: meshDriftA 2s ease-in-out infinite; will-change: transform, opacity;"></div>
+      <div style="position: absolute; top: 72%; left: 74%; width: 90vmax; height: 90vmax; border-radius: 50%; filter: blur(75px); mix-blend-mode: multiply; background: radial-gradient(circle at center, rgba(248,196,96,0.8) 0%, rgba(245,176,70,0.3) 40%, rgba(245,176,70,0) 70%); animation: meshDriftB 2s ease-in-out infinite; animation-delay: -0.7s; will-change: transform, opacity;"></div>
+      <div style="position: absolute; top: 44%; left: 60%; width: 70vmax; height: 70vmax; border-radius: 50%; filter: blur(65px); mix-blend-mode: screen; background: radial-gradient(circle at center, rgba(255,238,196,0.95) 0%, rgba(255,234,180,0.35) 45%, rgba(255,234,180,0) 72%); animation: meshDriftC 2s ease-in-out infinite; animation-delay: -1.3s; will-change: transform, opacity;"></div>
+      <div style="position: absolute; top: 80%; left: 20%; width: 80vmax; height: 80vmax; border-radius: 50%; filter: blur(85px); mix-blend-mode: multiply; background: radial-gradient(circle at center, rgba(30,42,58,0.5) 0%, rgba(30,42,58,0.18) 42%, rgba(30,42,58,0) 70%); animation: meshDriftD 2s ease-in-out infinite; animation-delay: -0.4s; will-change: transform, opacity;"></div>
+      <div style="position: absolute; top: 14%; left: 88%; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); mix-blend-mode: multiply; background: radial-gradient(circle at center, rgba(38,52,72,0.34) 0%, rgba(38,52,72,0) 66%); animation: meshDriftB 2s ease-in-out infinite; animation-delay: -1.5s; will-change: transform, opacity;"></div>
+      <div style="position: absolute; inset: 0; pointer-events: none; opacity: 0.5; mix-blend-mode: overlay; background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E&quot;);"></div>
+      <div style="position: absolute; inset: 0; pointer-events: none; background: radial-gradient(130% 120% at 50% 45%, rgba(250,246,236,0) 52%, rgba(244,236,216,0.55) 100%);"></div>
+    </div>
+
+    <!-- top nav -->
+    <nav style="position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 28px clamp(24px, 5vw, 72px); z-index: 3;">
+      <div style="display: flex; align-items: center; gap: 11px; font-family: 'Sora', sans-serif; font-weight: 800; letter-spacing: 0.02em; color: #1E2A3A;">
+        <span style="display: inline-flex; width: 34px; height: 34px; border-radius: 9px; background: #1E2A3A; align-items: center; justify-content: center;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#E0A92E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5V20h14v-9.5" stroke="#FAF6EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span style="font-size: 17px;">Lifetime Roofing</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500;">
+        <a href="#features" style="color: #3A4656; text-decoration: none;">Services</a>
+        <a href="#pricing" style="color: #3A4656; text-decoration: none;">Pricing</a>
+        <a href="#cta" class="lr-cta" style="text-decoration: none; background: #1E2A3A; color: #FAF6EC; padding: 11px 20px; border-radius: 10px; font-weight: 600;">Get a Quote</a>
+      </div>
+    </nav>
+
+    <!-- dark readability card -->
+    <div style="position: relative; z-index: 2; max-width: 760px; text-align: center; background: rgba(20,28,40,0.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(224,169,46,0.22); border-radius: 26px; padding: clamp(38px, 5vw, 64px) clamp(28px, 5vw, 64px); box-shadow: 0 30px 80px rgba(20,28,40,0.32);">
+      <div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(224,169,46,0.16); border: 1px solid rgba(224,169,46,0.34); color: #F0C766; padding: 7px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 26px;">
+        <span style="width: 7px; height: 7px; border-radius: 50%; background: #E0A92E;"></span>Licensed &amp; Insured · VA &amp; MD
+      </div>
+      <div style="background: transparent; padding: 16px; border-radius: 12px; margin-bottom: 36px;">
+        <h1 style="margin: 0 0 20px; font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.05; letter-spacing: -0.02em; color: #FCF9F1; text-wrap: balance;">Protect Your Home with Confidence</h1>
+        <p style="margin: 0 auto; max-width: 540px; font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.6; color: rgba(250,246,236,0.9);">Homeowners in Virginia &amp; Maryland get reliable roofing and exterior solutions built to last.</p>
+      </div>
+      <div class="lr-hero-actions" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 22px;">
+        <a href="#cta" class="lr-cta" style="text-decoration: none; background: linear-gradient(180deg, #E0A92E 0%, #C8881E 100%); color: #1E2A3A; font-weight: 700; font-size: 16px; padding: 16px 32px; border-radius: 12px; box-shadow: 0 10px 26px rgba(200,136,30,0.4);">Get a Free Estimate</a>
+        <a href="#features" class="lr-link" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #FCF9F1; font-weight: 600; font-size: 16px;">
+          See how it works
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#E0A92E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 2 — SOCIAL PROOF ===================== -->
+  <section data-screen-label="Social Proof" style="background: #FFFFFF; padding: 56px 24px; border-top: 1px solid #EFE7D6; border-bottom: 1px solid #EFE7D6;">
+    <div style="max-width: 1080px; margin: 0 auto; text-align: center;">
+      <p style="margin: 0 0 34px; font-size: 15px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8A8576;">Join 1,000+ homeowners who trust Lifetime Roofing Contractors</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 48px;">
+        <div style="display: flex; align-items: center; gap: 10px; opacity: 0.55;"><span style="width: 28px; height: 28px; border-radius: 7px; background: #C9C5BB;"></span><span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px; color: #A6A294;">Northgate</span></div>
+        <div style="display: flex; align-items: center; gap: 10px; opacity: 0.55;"><span style="width: 28px; height: 28px; border-radius: 50%; background: #C9C5BB;"></span><span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px; color: #A6A294;">Brightwood</span></div>
+        <div style="display: flex; align-items: center; gap: 10px; opacity: 0.55;"><span style="width: 28px; height: 28px; border-radius: 3px; transform: rotate(45deg); background: #C9C5BB;"></span><span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px; color: #A6A294;">Cedar &amp; Co</span></div>
+        <div style="display: flex; align-items: center; gap: 10px; opacity: 0.55;"><span style="width: 28px; height: 28px; border-radius: 7px; background: #C9C5BB;"></span><span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px; color: #A6A294;">Harborline</span></div>
+        <div style="display: flex; align-items: center; gap: 10px; opacity: 0.55;"><span style="width: 28px; height: 28px; border-radius: 50%; background: #C9C5BB;"></span><span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px; color: #A6A294;">Maplewood</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 3 — FEATURES ===================== -->
+  <section id="features" data-screen-label="Features" style="background: #FAF6EC; padding: clamp(72px, 9vw, 120px) 24px;">
+    <div style="max-width: 1120px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 620px; margin: 0 auto 64px;">
+        <p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C8881E;">What we do</p>
+        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; color: #1E2A3A; text-wrap: balance;">Everything your home needs, done right</h2>
+      </div>
+      <div class="lr-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px;">
+
+        <div class="lr-card" style="background: #FFFFFF; border: 1px solid #EFE7D6; border-radius: 20px; padding: 38px 32px; box-shadow: 0 8px 24px rgba(30,42,58,0.05);">
+          <div style="display: inline-flex; width: 56px; height: 56px; border-radius: 14px; background: rgba(224,169,46,0.14); align-items: center; justify-content: center; margin-bottom: 24px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M3 11 12 4l9 7" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9h14v-9" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 19v-5h5v5" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.35rem; color: #1E2A3A;">Premium Roof Replacement</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: #5A6472;">Architectural shingles and metal systems installed by certified crews. Backed by a lifetime workmanship warranty for total peace of mind.</p>
+        </div>
+
+        <div class="lr-card" style="background: #FFFFFF; border: 1px solid #EFE7D6; border-radius: 20px; padding: 38px 32px; box-shadow: 0 8px 24px rgba(30,42,58,0.05);">
+          <div style="display: inline-flex; width: 56px; height: 56px; border-radius: 14px; background: rgba(224,169,46,0.14); align-items: center; justify-content: center; margin-bottom: 24px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v6c0 4.5 3.3 7.5 8 9 4.7-1.5 8-4.5 8-9V6l-8-3Z" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.35rem; color: #1E2A3A;">Insurance Claim Assistance</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: #5A6472;">We document storm damage and handle the paperwork end to end. Our specialists work directly with your adjuster to maximize your claim.</p>
+        </div>
+
+        <div class="lr-card" style="background: #FFFFFF; border: 1px solid #EFE7D6; border-radius: 20px; padding: 38px 32px; box-shadow: 0 8px 24px rgba(30,42,58,0.05);">
+          <div style="display: inline-flex; width: 56px; height: 56px; border-radius: 14px; background: rgba(224,169,46,0.14); align-items: center; justify-content: center; margin-bottom: 24px;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-5 8 5v11" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h16M9 20v-6h6v6" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9h4M15 12h4" stroke="#C8881E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 style="margin: 0 0 12px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.35rem; color: #1E2A3A;">Complete Exterior Services</h3>
+          <p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: #5A6472;">Siding, gutters, windows, and trim from one trusted team. We bring your whole exterior into a cohesive, weather-tight envelope.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 4 — PRICING ===================== -->
+  <section id="pricing" data-screen-label="Pricing" style="background: #FFFFFF; padding: clamp(72px, 9vw, 120px) 24px; border-top: 1px solid #EFE7D6;">
+    <div style="max-width: 1120px; margin: 0 auto;">
+      <div style="text-align: center; max-width: 620px; margin: 0 auto 60px;">
+        <p style="margin: 0 0 14px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #C8881E;">Plans</p>
+        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.1; letter-spacing: -0.02em; color: #1E2A3A;">Simple, transparent pricing</h2>
+      </div>
+      <div class="lr-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; align-items: start;">
+
+        <!-- Free -->
+        <div class="lr-card lr-price" style="background: #FFFFFF; border: 1px solid #E6E0D2; border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px rgba(30,42,58,0.06);">
+          <h3 style="margin: 0 0 6px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; color: #1E2A3A;">Free</h3>
+          <p style="margin: 0 0 22px; font-size: 14.5px; color: #8A8576;">Inspection &amp; estimate</p>
+          <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 26px;"><span style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 3rem; color: #1E2A3A;">$0</span></div>
+          <a href="#cta" class="lr-cta" style="display: block; text-align: center; text-decoration: none; background: #FFFFFF; border: 1.5px solid #1E2A3A; color: #1E2A3A; font-weight: 600; font-size: 15px; padding: 13px; border-radius: 10px; margin-bottom: 28px;">Book Inspection</a>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>On-site roof inspection</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Written estimate</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Photo damage report</div>
+          </div>
+        </div>
+
+        <!-- Pro (popular) -->
+        <div class="lr-card lr-price lr-popular" style="position: relative; background: #1E2A3A; border: 2px solid #C8881E; border-radius: 16px; padding: 28px; box-shadow: 0 24px 50px rgba(30,42,58,0.22);">
+          <div style="position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: linear-gradient(180deg, #E0A92E 0%, #C8881E 100%); color: #1E2A3A; font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; white-space: nowrap;">Most Popular</div>
+          <h3 style="margin: 0 0 6px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; color: #FCF9F1;">Pro</h3>
+          <p style="margin: 0 0 22px; font-size: 14.5px; color: rgba(250,246,236,0.6);">Full roof replacement</p>
+          <div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 26px;"><span style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 3rem; color: #FCF9F1;">$499</span><span style="font-size: 14.5px; color: rgba(250,246,236,0.55);">deposit</span></div>
+          <a href="#cta" class="lr-cta" style="display: block; text-align: center; text-decoration: none; background: linear-gradient(180deg, #E0A92E 0%, #C8881E 100%); color: #1E2A3A; font-weight: 700; font-size: 15px; padding: 13px; border-radius: 10px; margin-bottom: 28px; box-shadow: 0 10px 24px rgba(200,136,30,0.4);">Get Started</a>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(250,246,236,0.9);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#E0A92E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Free</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(250,246,236,0.9);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#E0A92E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Premium shingle install</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(250,246,236,0.9);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#E0A92E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Lifetime workmanship warranty</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: rgba(250,246,236,0.9);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#E0A92E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Insurance claim support</div>
+          </div>
+        </div>
+
+        <!-- Team -->
+        <div class="lr-card lr-price" style="background: #FFFFFF; border: 1px solid #E6E0D2; border-radius: 16px; padding: 28px; box-shadow: 0 8px 24px rgba(30,42,58,0.06);">
+          <h3 style="margin: 0 0 6px; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; color: #1E2A3A;">Team</h3>
+          <p style="margin: 0 0 22px; font-size: 14.5px; color: #8A8576;">Multi-property &amp; commercial</p>
+          <div style="display: flex; align-items: baseline; gap: 4px; margin-bottom: 26px;"><span style="font-family: 'Sora', sans-serif; font-weight: 800; font-size: 2.1rem; color: #1E2A3A;">Custom Quote</span></div>
+          <a href="#cta" class="lr-cta" style="display: block; text-align: center; text-decoration: none; background: #FFFFFF; border: 1.5px solid #1E2A3A; color: #1E2A3A; font-weight: 600; font-size: 15px; padding: 13px; border-radius: 10px; margin-bottom: 28px;">Contact Sales</a>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Pro</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Volume pricing</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Dedicated project manager</div>
+            <div style="display: flex; gap: 11px; font-size: 14.5px; color: #4A5462;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex:none;margin-top:2px;"><path d="M4 12.5l5 5L20 6" stroke="#C8881E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Priority scheduling</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 5 — TESTIMONIAL ===================== -->
+  <section data-screen-label="Testimonial" style="background: #1E2A3A; padding: clamp(80px, 10vw, 130px) 24px; position: relative; overflow: hidden;">
+    <div style="position: absolute; top: -10%; right: -5%; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(224,169,46,0.16) 0%, rgba(224,169,46,0) 70%); pointer-events: none;"></div>
+    <div style="max-width: 880px; margin: 0 auto; text-align: center; position: relative;">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" style="margin-bottom: 28px;"><path d="M9.5 6C6.5 7.5 5 10 5 13v5h6v-7H7.5c0-2 .8-3.3 2.5-4.2L9.5 6Zm9 0C15.5 7.5 14 10 14 13v5h6v-7h-3.5c0-2 .8-3.3 2.5-4.2L18.5 6Z" fill="#E0A92E"/></svg>
+      <blockquote style="margin: 0 0 36px; font-family: 'Sora', sans-serif; font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 3.4vw, 2.4rem); line-height: 1.35; letter-spacing: -0.01em; color: #FCF9F1; text-wrap: balance;">"After a bad storm, Lifetime handled our entire claim and had a beautiful new roof on in days. The crew was professional, tidy, and genuinely cared. I've already recommended them to three neighbors."</blockquote>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 16px;">
+        <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #E0A92E 0%, #B5780F 100%); display: flex; align-items: center; justify-content: center; font-family: 'Sora', sans-serif; font-weight: 800; font-size: 20px; color: #1E2A3A;">DR</div>
+        <div style="text-align: left;">
+          <div style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px; color: #FCF9F1;">Diane Reyes</div>
+          <div style="font-size: 14.5px; color: rgba(250,246,236,0.6);">Homeowner · Arlington, VA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SECTION 6 — CTA FOOTER ===================== -->
+  <section id="cta" data-screen-label="CTA Footer" style="background: #FAF6EC; padding: clamp(72px, 9vw, 110px) 24px 0;">
+    <div style="max-width: 760px; margin: 0 auto; text-align: center;">
+      <h2 style="margin: 0 0 22px; font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.02em; color: #1E2A3A; text-wrap: balance;">Ready for a Stronger Roof?</h2>
+      <p style="margin: 0 0 36px; font-size: clamp(1.05rem, 2vw, 1.2rem); color: #5A6472; line-height: 1.6;">Free, no-obligation estimate. Most inspections scheduled within 48 hours.</p>
+      <a href="#" class="lr-cta" style="display: inline-block; text-decoration: none; background: linear-gradient(180deg, #E0A92E 0%, #C8881E 100%); color: #1E2A3A; font-weight: 700; font-size: 16px; padding: 17px 38px; border-radius: 12px; box-shadow: 0 12px 30px rgba(200,136,30,0.36);">Get a Free Estimate</a>
+    </div>
+
+    <footer style="max-width: 1120px; margin: clamp(64px, 8vw, 96px) auto 0; border-top: 1px solid #E6E0D2; padding: 36px 0 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 11px; font-family: 'Sora', sans-serif; font-weight: 800; color: #1E2A3A;">
+        <span style="display: inline-flex; width: 30px; height: 30px; border-radius: 8px; background: #1E2A3A; align-items: center; justify-content: center;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#E0A92E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5V20h14v-9.5" stroke="#FAF6EC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Lifetime Roofing
+      </div>
+      <nav style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 14.5px; font-weight: 500;">
+        <a href="#features" class="lr-foot-link" style="color: #5A6472; text-decoration: none;">Services</a>
+        <a href="#pricing" class="lr-foot-link" style="color: #5A6472; text-decoration: none;">Pricing</a>
+        <a href="#" class="lr-foot-link" style="color: #5A6472; text-decoration: none;">About</a>
+        <a href="#" class="lr-foot-link" style="color: #5A6472; text-decoration: none;">Contact</a>
+      </nav>
+      <div style="font-size: 13.5px; color: #9A9486; width: 100%; text-align: center; padding-top: 8px;">© 2026 Lifetime Roofing Contractors · Serving Virginia &amp; Maryland</div>
+    </footer>
+  </section>
+
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#1E2A3A">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#1E2A3A"/>
+    <circle cx="600" cy="400" r="300" fill="#C8881E" opacity="0.25"/>
+    <g stroke="#E0A92E" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M380 470 600 300 820 470"/>
+      <path d="M430 440V600h340V440"/>
+    </g>
+  </svg>
+</template></x-dc>
+</body>
+</html>

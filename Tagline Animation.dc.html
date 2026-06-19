@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #FAF6EC; overflow: hidden; }
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* Each word: rest invisible 8px low → fades up into place → holds ~1s →
+     fades out drifting up → repositions while invisible. 0% and 100% are both
+     fully transparent, so the loop is perfectly seamless. */
+  @keyframes wordOne {
+    0%    { opacity: 0; transform: translateY(var(--drift, 8px)); }
+    13.9% { opacity: 1; transform: translateY(0); }
+    52.8% { opacity: 1; transform: translateY(0); }
+    66.7% { opacity: 0; transform: translateY(calc(var(--drift, 8px) * -1)); }
+    100%  { opacity: 0; transform: translateY(var(--drift, 8px)); }
+  }
+  @keyframes wordTwo {
+    0%    { opacity: 0; transform: translateY(var(--drift, 8px)); }
+    5.6%  { opacity: 0; transform: translateY(var(--drift, 8px)); }
+    19.4% { opacity: 1; transform: translateY(0); }
+    56.9% { opacity: 1; transform: translateY(0); }
+    70.8% { opacity: 0; transform: translateY(calc(var(--drift, 8px) * -1)); }
+    100%  { opacity: 0; transform: translateY(var(--drift, 8px)); }
+  }
+  @keyframes wordThree {
+    0%    { opacity: 0; transform: translateY(var(--drift, 8px)); }
+    11.1% { opacity: 0; transform: translateY(var(--drift, 8px)); }
+    25%   { opacity: 1; transform: translateY(0); }
+    61.1% { opacity: 1; transform: translateY(0); }
+    75%   { opacity: 0; transform: translateY(calc(var(--drift, 8px) * -1)); }
+    100%  { opacity: 0; transform: translateY(var(--drift, 8px)); }
+  }
+</style>
+</helmet>
+
+<div style="{{ rootStyle }}">
+  <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 6vw; background: radial-gradient(125% 125% at 50% 38%, #FCF9F1 0%, #F6F0E0 60%, #F0E7D2 100%);">
+
+    <h1 style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 0.28em; font-family: 'Sora', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.04; text-align: center; color: #1E2A3A; font-size: clamp(2.4rem, 8.2vw, calc(7rem * var(--fs, 1)));">
+      <span style="display: inline-block; animation: wordOne var(--loop, 3.6s) ease-out infinite; will-change: opacity, transform;">Lifetime</span>
+      <span style="display: inline-block; animation: wordTwo var(--loop, 3.6s) ease-out infinite; will-change: opacity, transform; color: #C8881E;">Roofing</span>
+      <span style="display: inline-block; animation: wordThree var(--loop, 3.6s) ease-out infinite; will-change: opacity, transform;">Contractors</span>
+    </h1>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: &quot;100%&quot;, &quot;height&quot;: &quot;100%&quot; },
+  &quot;speed&quot;: { &quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.4, &quot;max&quot;: 2.5, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;drift&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 8, &quot;min&quot;: 0, &quot;max&quot;: 32, &quot;step&quot;: 1, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;fontScale&quot;: { &quot;editor&quot;: &quot;float&quot;, &quot;default&quot;: 1, &quot;min&quot;: 0.6, &quot;max&quot;: 1.6, &quot;step&quot;: 0.05, &quot;tsType&quot;: &quot;number&quot; }
+}">
+class Component extends DCLogic {
+  renderVals() {
+    const speed = this.props.speed ?? 1;
+    const drift = this.props.drift ?? 8;
+    const fontScale = this.props.fontScale ?? 1;
+    const loop = (3.6 / speed).toFixed(3) + 's';
+    return {
+      rootStyle: {
+        position: 'fixed',
+        inset: 0,
+        overflow: 'hidden',
+        '--loop': loop,
+        '--drift': drift + 'px',
+        '--fs': fontScale,
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
